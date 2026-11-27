@@ -24,6 +24,10 @@ from .controllers import (
     email_sender_headquarters_controller,
     upload_controller,
     workspace_job_controller,
+    gam_user_controller,
+    gam_group_controller,
+    gam_job_controller,
+    gam_export_controller,
 )
 
 from fastapi import FastAPI, Request
@@ -108,6 +112,22 @@ app.include_router(
 app.include_router(
     workspace_job_controller.router,
     dependencies=protected_dependencies
+)
+app.include_router(
+    gam_user_controller.router,
+    dependencies=protected_dependencies,
+)
+app.include_router(
+    gam_group_controller.router,
+    dependencies=protected_dependencies,
+)
+app.include_router(
+    gam_job_controller.router,
+    dependencies=protected_dependencies,
+)
+app.include_router(
+    gam_export_controller.router,
+    dependencies=protected_dependencies,
 )
 
 
