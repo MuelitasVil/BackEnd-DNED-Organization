@@ -29,7 +29,7 @@ class GamBaseClient:
         json: dict | None = None,
     ) -> Response:
         """Forward a request and preserve GAM's response status and body."""
-        base_url = settings.GAM_SERVICE_URL.rstrip("/")
+        base_url = settings.WORKSPACE_MANAGER_URL.rstrip("/")
         target_url = f"{base_url}/{path.lstrip('/')}"
         authorization = incoming_request.headers.get("authorization")
         headers = {"Authorization": authorization} if authorization else {}
